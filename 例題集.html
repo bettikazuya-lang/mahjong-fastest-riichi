@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例題集｜最速立直を打つために</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tiles.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="widgets.css">
+<style>
+.backbar{position:sticky;top:0;z-index:30;background:rgba(252,250,245,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);}
+.backbar .inner{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.backbar a{font-family:var(--maru);font-weight:700;font-size:13.5px;color:var(--accent);text-decoration:none;}
+.backbar .ttl{font-family:var(--maru);font-weight:700;font-size:13px;color:var(--muted);}
+.drill-no{display:inline-flex;align-items:center;justify-content:center;font-family:var(--maru);font-weight:700;
+  font-size:12px;color:#fff;background:var(--accent);border-radius:8px;padding:4px 11px;margin-bottom:8px;}
+.drill-q{font-family:var(--maru);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 4px;line-height:1.5;}
+.intro-col{padding:40px 0 6px;}
+/* 答えの折りたたみ */
+.drill-ans{margin:16px 0 0;}
+.drill-ans > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--maru);font-weight:700;font-size:14px;color:#fff;background:var(--accent);
+  border-radius:99px;padding:11px 20px;box-shadow:0 4px 12px rgba(43,95,176,.28);}
+.drill-ans > summary::-webkit-details-marker{display:none;}
+.drill-ans > summary::before{content:"▶";font-size:11px;}
+.drill-ans[open] > summary{background:var(--muted);box-shadow:none;margin-bottom:4px;}
+.drill-ans[open] > summary::before{content:"▼";}
+.drill-ans[open] > summary .da-show{display:none;}
+.drill-ans .da-hide{display:none;}
+.drill-ans[open] > summary .da-hide{display:inline;}
+</style>
+</head>
+<body>
+
+<div class="backbar">
+  <div class="inner">
+    <a href="最速立直を打つために.html">← 本編にもどる</a>
+    <span class="ttl">例題集 ／ 何を切る？ドリル</span>
+  </div>
+</div>
+
+<section class="chapter intro-col">
+  <div class="wrap reveal">
+    <div class="ch-head">
+      <div class="ch-no ch-do">DRILL</div>
+      <div><span class="eyebrow">本編の練習帳</span><h2 class="ch-title">例題集<br><span class="u">— 手が動くまで反復</span></h2></div>
+    </div>
+    <p class="lead">本編で学んだ「弱いブロックを絞る」「孤立牌を比べる」を、いろんな手で練習しよう。<b>まず自分で答えを決めてから</b>、図を見て答え合わせ。</p>
+  </div>
+</section>
+
+<!-- ドリル1 -->
+<section class="chapter">
+  <div class="wrap reveal">
+    <span class="drill-no">DRILL 1</span>
+    <p class="drill-q">6ブロックある。何を切る？</p>
+    <div class="handcard tight"><div class="ttl"><span>子・3巡目／ドラなし</span></div><div data-tiles="234m 567m 99m 12p 46s 78s"></div></div>
+    <details class="drill-ans"><summary><span class="da-show">答えを見る</span><span class="da-hide">答えを閉じる</span></summary>
+    <div class="w-blocks" data-for="d1"></div>
+    <script type="application/json" data-cfg="d1">{
+      "label":"弱い順に並べると","blocks":[
+        {"t":"234m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"567m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"78s","name":"両面","rank":"強","rankCls":"strong"},
+        {"t":"99m","name":"雀頭","rank":"頭","rankCls":"head"},
+        {"t":"46s","name":"カンチャン","rank":"中","rankCls":"mid"},
+        {"t":"12p","name":"ペンチャン","rank":"弱","rankCls":"weak","cls":"drop"}
+      ],
+      "verdict":"完成2つ・両面・頭は見ない。残るカンチャンとペンチャンで、弱い 1p を切る。",
+      "foot":"カンチャン46sは両面（3s/7s引き）に化ける道があるぶん、ペンチャンより上。"
+    }</script>
+    </details>
+  </div>
+</section>
+
+<!-- ドリル2 -->
+<section class="chapter">
+  <div class="wrap reveal">
+    <span class="drill-no">DRILL 2</span>
+    <p class="drill-q">5ブロックで進行中、4mをツモった。何を切る？</p>
+    <div class="handcard tight"><div class="ttl"><span>ツモ4mで 45m が両面に → 6ブロックに</span></div><div data-tiles="345p 789p 45m 13s 67s 99m"></div></div>
+    <details class="drill-ans"><summary><span class="da-show">答えを見る</span><span class="da-hide">答えを閉じる</span></summary>
+    <div class="w-blocks" data-for="d2"></div>
+    <script type="application/json" data-cfg="d2">{
+      "label":"並べ直す","blocks":[
+        {"t":"345p","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"789p","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"45m","name":"両面","rank":"強","rankCls":"strong","new":true},
+        {"t":"67s","name":"両面","rank":"強","rankCls":"strong"},
+        {"t":"99m","name":"雀頭","rank":"頭","rankCls":"head"},
+        {"t":"13s","name":"カンチャン","rank":"弱","rankCls":"weak","cls":"drop"}
+      ],
+      "verdict":"引いてきた 45m は残す！ いちばん弱いカンチャン 1s を切る。",
+      "foot":"“引いた牌のまわり”を切りたくなるのを我慢。そこが一番強くなった所。6個になったら必ず並べ直す。"
+    }</script>
+    </details>
+  </div>
+</section>
+
+<!-- ドリル3 -->
+<section class="chapter">
+  <div class="wrap reveal">
+    <span class="drill-no">DRILL 3</span>
+    <p class="drill-q">ブロックは足りてる。浮き牌が3つ、何を切る？</p>
+    <div class="handcard tight"><div class="ttl"><span>引き算の視点で</span></div><div data-tiles="234m 567m 678p 11s 9m 4p 7s"></div></div>
+    <details class="drill-ans"><summary><span class="da-show">答えを見る</span><span class="da-hide">答えを閉じる</span></summary>
+    <div class="w-blocks" data-for="d3"></div>
+    <script type="application/json" data-cfg="d3">{
+      "label":"確定は見ない。浮き牌だけ比べる","blocks":[
+        {"t":"234m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"567m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"678p","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"11s","name":"雀頭","rank":"頭","rankCls":"head"},
+        {"t":"4p","name":"浮き牌","rank":"中央=強","rankCls":"mid"},
+        {"t":"7s","name":"浮き牌","rank":"中央=強","rankCls":"mid"},
+        {"t":"9m","name":"浮き牌","rank":"端=弱","rankCls":"weak","cls":"drop"}
+      ],
+      "verdict":"3メンツ＋頭は完成。浮き3牌で、端の 9m を切る。",
+      "foot":"4p・7sは中央で両面に化けやすい。9mは端でくっつきが狭い。"
+    }</script>
+    </details>
+  </div>
+</section>
+
+<!-- ドリル4 -->
+<section class="chapter">
+  <div class="wrap reveal">
+    <span class="drill-no">DRILL 4</span>
+    <p class="drill-q">対子が3つ。多すぎる。何を切る？</p>
+    <div class="handcard tight"><div class="ttl"><span>2つ残して横に伸ばす</span></div><div data-tiles="234m 678m 67p 33s 55s 99s"></div></div>
+    <details class="drill-ans"><summary><span class="da-show">答えを見る</span><span class="da-hide">答えを閉じる</span></summary>
+    <div class="w-blocks" data-for="d4"></div>
+    <script type="application/json" data-cfg="d4">{
+      "label":"対子は2つまで","blocks":[
+        {"t":"234m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"678m","name":"面子","rank":"完成","rankCls":"strong"},
+        {"t":"67p","name":"両面","rank":"強","rankCls":"strong"},
+        {"t":"33s","name":"対子","rank":"中","rankCls":"mid"},
+        {"t":"55s","name":"対子","rank":"中","rankCls":"mid"},
+        {"t":"99s","name":"対子","rank":"端=弱","rankCls":"weak","cls":"drop"}
+      ],
+      "verdict":"対子は2つで十分。端の 99s から落として5ブロックへ（9s切り）。",
+      "foot":"33s・55sは中央寄りで両面化やタンヤオに絡みやすい。9sは端で伸びにくい。場況・打点で前後する点は本編 第9章。"
+    }</script>
+    </details>
+  </div>
+</section>
+
+<div class="divider"><span class="ln"></span><span class="dot"></span><span class="ln"></span></div>
+
+<!-- 育つ図おさらい -->
+<section class="chapter">
+  <div class="wrap reveal">
+    <span class="drill-no" style="background:var(--good);">おさらい</span>
+    <p class="drill-q">端 vs 中央、孤立牌の“育つ道”をもう一度</p>
+    <div class="w-grow" data-for="g_iso2"></div>
+    <script type="application/json" data-cfg="g_iso2">{
+      "title":"1索（端）と 5索（中央）、両面に化ける道はいくつ？",
+      "rows":[
+        {"head":"1索（端の牌）","tag":"両面化：0","tagType":"bad","branches":[
+          {"seq":[{"t":"1s","start":true,"cap":"孤立"},{"t":"12s","via":"2索","cap":"ペンチャン"}]},
+          {"seq":[{"t":"1s","start":true,"cap":"孤立"},{"t":"13s","via":"3索","cap":"カンチャン"}]}
+        ],"note":"くっついても<b>ペンチャンかカンチャンの愚形どまり</b>。両面にはなれない。"},
+        {"head":"5索（中央の牌）","tag":"両面化：2方向","tagType":"good","branches":[
+          {"seq":[{"t":"5s","start":true,"cap":"孤立"},{"t":"45s","via":"4索","cap":"両面！"}]},
+          {"seq":[{"t":"5s","start":true,"cap":"孤立"},{"t":"56s","via":"6索","cap":"両面！"}]},
+          {"seq":[{"t":"5s","start":true,"cap":"孤立"},{"t":"35s","via":"3索","cap":"カンチャン"}]}
+        ],"note":"4索でも6索でも<b>すぐ両面</b>。さらにカンチャンの道もある。だから中央の牌を残す。"}
+      ],
+      "foot":"これが「孤立牌は中央ほど強い」の正体。字牌 ＜ 1・9 ＜ 2・8 ＜ 3〜7。"
+    }</script>
+
+    <div class="callout tip reveal" style="margin-top:26px;">
+      <div class="k">本編で理屈を確認</div>
+      <p>各論点のくわしい解説は本編へ。<a href="2-牌の強さ・基本.html#ch4" style="color:var(--accent);font-weight:700;text-decoration:none;">第4章 孤立牌</a>／<a href="1-ゴールと手順.html#ch2" style="color:var(--accent);font-weight:700;text-decoration:none;">第2章 ブロックの絞り込み</a>／<a href="3-牌の強さ・応用.html#ch8" style="color:var(--accent);font-weight:700;text-decoration:none;">第8章 引き算</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  例題の数値・優劣は基本ルール下の概算です。場況・打点・点数状況で前後します。<br>
+  <a href="最速立直を打つために.html">← 本編にもどる</a>
+</div>
+
+<script src="tiles.js"></script>
+<script src="widgets.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ============================================================
+   tiles.css — 麻雀牌の見た目（リアル寄り：象牙白＋厚み＋彫り）
+   ベースサイズは --th（牌の高さ）で調整。
+   ============================================================ */
+.mj-hand, .mj-block { display: inline-flex; align-items: flex-end; vertical-align: middle; }
+.mj-hand { gap: calc(var(--th, 64px) * 0.18); flex-wrap: wrap; }
+.mj-block { gap: 2px; }
+
+.mj-tile {
+  --th: 64px;
+  --tw: calc(var(--th) * 0.72);
+  position: relative;
+  display: inline-flex;
+  width: var(--tw);
+  height: var(--th);
+  border-radius: calc(var(--th) * 0.11) calc(var(--th) * 0.11) calc(var(--th) * 0.07) calc(var(--th) * 0.07);
+  background: linear-gradient(#fdfaf2 0%, #f4eedd 72%, #ece4cf 100%);
+  box-shadow:
+    0 calc(var(--th) * 0.075) 0 #c9bfa3,            /* 厚み（下の象牙の縁） */
+    0 calc(var(--th) * 0.075) 0 0 #c9bfa3,
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 calc(var(--th) * 0.13) calc(var(--th) * 0.16) rgba(40,30,10,.22);
+  margin-bottom: calc(var(--th) * 0.075);
+  flex: 0 0 auto;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
+}
+.mj-face {
+  position: absolute;
+  inset: calc(var(--th) * 0.045);
+  border-radius: calc(var(--th) * 0.08);
+  background: linear-gradient(#ffffff, #fbfaf6);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* 状態 */
+.mj-tile.is-dim   { opacity: .42; filter: saturate(.5); }
+.mj-tile.is-ghost { opacity: .5; }
+.mj-tile.is-glow  {
+  box-shadow:
+    0 calc(var(--th) * 0.075) 0 #c9bfa3,
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 0 0 3px var(--mj-accent, #2b5fb0),
+    0 calc(var(--th) * 0.13) calc(var(--th) * 0.2) rgba(43,95,176,.4);
+}
+.mj-tile.is-cross::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(45deg, transparent 47%, #c0392b 47%, #c0392b 53%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, #c0392b 47%, #c0392b 53%, transparent 53%);
+  opacity: .85; z-index: 3;
+}
+.mj-tile-tag {
+  position: absolute; top: calc(var(--th) * -0.34); left: 50%; transform: translateX(-50%);
+  font: 600 calc(var(--th) * 0.2)/1 "Zen Maru Gothic", system-ui, sans-serif;
+  color: var(--mj-accent, #2b5fb0); white-space: nowrap;
+}
+.mj-tile--err { align-items:center; justify-content:center; color:#c0392b; }
+
+/* ---- 萬子 ---- */
+.mj-man { display: flex; flex-direction: column; align-items: center; line-height: .92;
+  font-family: "Noto Serif JP", "Yu Mincho", serif; color: #2a2a2a; }
+.mj-man-num { font-size: calc(var(--th) * 0.34); font-weight: 700; margin-top: calc(var(--th)*0.04); }
+.mj-man-suit { font-size: calc(var(--th) * 0.30); font-weight: 700; color: #9b2c2c; margin-top: calc(var(--th)*0.02); }
+.mj-man.mj-red .mj-man-num, .mj-man.mj-red .mj-man-suit { color: #d4302a; }
+
+/* ---- 数牌の柄エリア ---- */
+.mj-num-face { width: 86%; height: 86%; display: flex; align-items: center; justify-content: center; }
+.mj-pat { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--th) * 0.06); width: 100%; height: 100%; }
+.mj-row { display: flex; gap: calc(var(--th) * 0.07); align-items: center; justify-content: center; }
+
+/* 筒子（丸） */
+.mj-dot {
+  width: calc(var(--th) * 0.155); height: calc(var(--th) * 0.155); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4aa3c7 0%, #1c6c93 55%, #124d6b 100%);
+  box-shadow: inset 0 0 0 calc(var(--th)*0.022) #eaf6fb, 0 1px 1px rgba(0,0,0,.25);
+}
+.mj-dot--accent { background: radial-gradient(circle at 35% 30%, #d96a5a 0%, #b23222 60%, #8e2417 100%); }
+
+/* 索子（竹バー） */
+.mj-bar {
+  width: calc(var(--th) * 0.085); height: calc(var(--th) * 0.26); border-radius: 99px;
+  background: linear-gradient(#3f9e57, #1f7a3c);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 1px 1px rgba(0,0,0,.2);
+}
+.mj-bar--accent { background: linear-gradient(#d96a5a, #b23222); }
+
+/* 一索（鳥・簡略） */
+.mj-pat--bird { justify-content: center; }
+.mj-bird { position: relative; width: calc(var(--th)*0.3); height: calc(var(--th)*0.5); }
+.mj-bird-head {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: calc(var(--th)*0.14); height: calc(var(--th)*0.14); border-radius: 50% 50% 50% 0;
+  background: radial-gradient(circle at 35% 30%, #d96a5a, #b23222); rotate: 45deg;
+}
+.mj-bird-body {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: calc(var(--th)*0.1); height: calc(var(--th)*0.34); border-radius: 99px;
+  background: linear-gradient(#3f9e57, #1f7a3c);
+}
+
+/* ---- 字牌 ---- */
+.mj-honor { font-family: "Noto Serif JP", "Yu Mincho", serif; font-weight: 700;
+  font-size: calc(var(--th) * 0.46); line-height: 1; color: #2a2a2a; }
+.mj-honor--hatsu { color: #1f7a3c; }
+.mj-honor--chun  { color: #c0392b; }
+.mj-honor--haku  { display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
+.mj-haku-frame {
+  width: 56%; height: 70%; border: calc(var(--th)*0.03) solid #2b5fb0; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(43,95,176,.25);
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最速立直を打つために｜5ブロック理論の教科書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tiles.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="dialogue.css">
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#2b5fb0">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2b5fb0"/>
+    <g transform="translate(600 360)">
+      <!-- 牌3枚 -->
+      <g transform="translate(-230 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">五</text>
+      </g>
+      <g transform="translate(-55 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">六</text>
+      </g>
+      <g transform="translate(120 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#9b2c2c" text-anchor="middle">七</text>
+      </g>
+    </g>
+    <text x="600" y="610" font-family="sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle">最速立直を打つために</text>
+    <text x="600" y="680" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffe08a" text-anchor="middle">5ブロック理論の教科書</text>
+  </svg>
+</template>
+<div class="progress"></div>
+<header class="cover" data-screen-label="表紙">
+  <div class="inner">
+    <div class="chips">
+      <span class="chip b">雀士 → 雀豪</span>
+      <span class="chip o">#5ブロック理論</span>
+      <span class="chip w">#最速リーチ</span>
+    </div>
+    <h1>「<span class="hl">まっすぐ</span>」が<br>打てる人になる。</h1>
+    <p class="tagline">最速立直を打つための、5ブロック理論ぜんぶ。</p>
+
+    <div class="coach-row">
+      <div class="cc-av" data-mascot="master:happy" style="width:64px;flex:0 0 auto;"></div>
+      <div class="coach-say warm">よろしく。わしがフクロウ師匠だ。今日のゴールはシンプルで、<b>「なんとなく要らなそうな牌」を切るのをやめる</b>こと。知識じゃなく“見え方”の問題なんだよ。一打一打、理由を持って切れるようにしていこう。</div>
+    </div>
+
+    <div class="firsthand">
+      <div class="cap">▼ この14枚、何を切る？　まずは直感でどうぞ（答えは第8章）</div>
+      <div data-tiles="4556m 234p 678p 99s 26s"></div>
+    </div>
+
+    <div class="cover-scroll">スクロールして始める <span class="a">↓</span></div>
+  </div>
+</header>
+<section class="chapter" id="intro" data-screen-label="導入">
+  <div class="wrap reveal">
+    <span class="eyebrow">はじめに</span>
+    <h2 class="ch-title">なぜ、まず<span class="u">「最速リーチ」</span>なのか</h2>
+    <div class="mjc-line reveal" data-who="student" data-expr="eager"><div class="mjc-bubble">師匠、なんでまず「最速リーチ」を目指すんすか？</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">麻雀でいちばん気持ちいいのは、<b>リーチしてアガる瞬間</b>だ。しかもそれは<b>勝ちにも直結</b>する。まずは「まっすぐ最速リーチ」を打てる体を作るぞ。</div></div>
+    <details class="more"><summary><span>詳しく</span></summary><div class="more-in">押し引きや読みは「見えない情報」が相手だから上達に時間がかかる。でも<b>牌効率（手の作り方）は、自分の手という“見えている情報”がすべて</b>。答えがハッキリしていて、覚えれば誰でも実践できる——いちばんコスパよく強くなれる場所だ。守備は最後に、最低限だけ。</div></details>
+
+    <div class="suitkey reveal">
+      <div class="suitkey-ttl">▼ はじめに：牌の読み方（この3種類＋字牌だけ）</div>
+      <div class="suitkey-item"><span data-tile="3m"></span><span class="sk-meta"><b>萬子（マンズ）</b><span>漢数字つき／表記は m</span></span></div>
+      <div class="suitkey-item"><span data-tile="3p"></span><span class="sk-meta"><b>筒子（ピンズ）</b><span>丸い玉／表記は p</span></span></div>
+      <div class="suitkey-item"><span data-tile="3s"></span><span class="sk-meta"><b>索子（ソーズ）</b><span>竹の棒／表記は s</span></span></div>
+      <div class="suitkey-item"><span data-tile="E"></span><span class="sk-meta"><b>字牌（ツーパイ）</b><span>東南西北・白發中</span></span></div>
+    </div>
+
+    <details class="gloss reveal">
+      <summary>形のことば辞典 <span class="g-hint">ターツ？リャンメン？に自信がない人はここを開く</span></summary>
+      <div class="gloss-in">
+        <div class="gloss-sub">▼ カタマリの呼び名</div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="3m"></div><div class="gloss-meta"><b>孤立牌</b><span class="g-yomi">こりつはい</span><span>どこにもくっついていない1枚。これから育てるタネ。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="34m"></div><div class="gloss-meta"><b>ターツ</b><span class="g-yomi">あと1枚で面子</span><span>2枚のカタマリ（未完成ブロック）。下の3種類がある。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="33m"></div><div class="gloss-meta"><b>対子</b><span class="g-yomi">トイツ</span><span>同じ牌2枚。雀頭にも、刻子のタネにもなる。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="345m"></div><div class="gloss-meta"><b>メンツ（面子）</b><span class="g-yomi">完成</span><span>3枚で完成したカタマリ。順子（345）か刻子（333）。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="99s"></div><div class="gloss-meta"><b>雀頭（アタマ）</b><span class="g-yomi">じゃんとう</span><span>同じ牌2枚のペア。アガリに1つだけ必要。</span></div></div>
+        <div class="gloss-sub">▼ ターツの3種類（待ちの形）</div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="34m"></div><div class="gloss-meta"><b>リャンメン</b><span class="g-yomi">＝両面（りゃんめん）</span><span>両どなり受け（2m・5m）で<b>いちばん強い</b>。※「両面」と書いても同じ。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="13m"></div><div class="gloss-meta"><b>カンチャン</b><span class="g-yomi">中ぬけ</span><span>間の1枚だけ受け（2m）。リャンメンより弱い。</span></div></div>
+        <div class="gloss-row"><div class="gloss-tiles" data-tiles="12m"></div><div class="gloss-meta"><b>ペンチャン</b><span class="g-yomi">端っこ</span><span>12→3、89→7の片側だけ受け。<b>いちばん弱い</b>。</span></div></div>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="chapter"><div class="wrap reveal">
+  <span class="eyebrow">学ぶ順番</span>
+  <h2 class="ch-title">5つのパートで、<span class="u">「まっすぐ」</span>を身につける</h2>
+  <p class="body">上から順に読むだけでOK。各パートの最後に「次へ」ボタンがあるから、迷わず一周できる。</p>
+  <div class="hub-parts">
+    <a class="partcard p1" href="1-ゴールと手順.html"><div class="pc-no">PART<b>1</b></div><div class="pc-body"><b>ゴールと手順</b><span>5ブロック／進め方＝背骨／シャンテンの数え方</span></div><span class="pc-ar">→</span></a>
+    <a class="partcard p2" href="2-牌の強さ・基本.html"><div class="pc-no">PART<b>2</b></div><div class="pc-body"><b>牌の強さ①基本</b><span>孤立牌・ターツ・対子・複合形</span></div><span class="pc-ar">→</span></a>
+    <a class="partcard p2" href="3-牌の強さ・応用.html"><div class="pc-no">PART<b>3</b></div><div class="pc-body"><b>牌の強さ②応用</b><span>区切り方・引き算（MVP）・実戦の絞り込み</span></div><span class="pc-ar">→</span></a>
+    <a class="partcard p3" href="4-リーチして勝ち切る.html"><div class="pc-no">PART<b>4</b></div><div class="pc-body"><b>リーチして勝ち切る</b><span>効率と「我」・即リーチ・最低限の守備</span></div><span class="pc-ar">→</span></a>
+    <a class="partcard p4" href="5-実践.html"><div class="pc-no">PART<b>5</b></div><div class="pc-body"><b>実践</b><span>練習メニュー・おまけコラム</span></div><span class="pc-ar">→</span></a>
+    <a class="partcard drill" href="例題集.html"><div class="pc-no">DRILL</div><div class="pc-body"><b>例題集（何を切る？）</b><span>手が動くまで反復するドリル集</span></div><span class="pc-ar">→</span></a>
+  </div>
+  <a class="hub-start" href="1-ゴールと手順.html">ここから始める →</a>
+</div></section>
+<section class="chapter" style="padding-top:8px;"><div class="wrap reveal">
+  <span class="eyebrow">レベル別の歩き方</span>
+  <h2 class="ch-title">あなたの段位で、<span class="u">読み方を変えてOK</span></h2>
+  <p class="body">全部を順に読んでももちろんOK。でも段位によって「効く場所」は違う。下を目安にどうぞ。</p>
+  <div class="levels">
+    <div class="lvcard l1">
+      <span class="lv-badge">雀士</span>
+      <div class="lv-body"><b>まず「形のことば」から、順番に全部</b><p>上の<b>形のことば辞典</b>を開いて用語を入れてから、PART1→2→3を順に。ことばと形がつながれば、図解が一気に「読める」ようになる。あせらず一周。</p></div>
+    </div>
+    <div class="lvcard l2">
+      <span class="lv-badge">雀傑</span>
+      <div class="lv-body"><b>PART1はサッと、PART2でじっくり</b><p>5ブロックは分かっているはず。<a href="1-ゴールと手順.html#ch2">第2章の「6ブロックで固まらないコツ」</a>と、<a href="3-牌の強さ・応用.html#ch8">PART2の引き算</a>が伸びしろ。例題集で手を動かすと固まる。</p></div>
+    </div>
+    <div class="lvcard l3">
+      <span class="lv-badge">雀豪</span>
+      <div class="lv-body"><b>核心だけ拾い読み</b><p><a href="3-牌の強さ・応用.html#ch8">引き算（第8章）</a>・<a href="2-牌の強さ・基本.html#ch6">複合ターツの基準（第6章）</a>・<a href="4-リーチして勝ち切る.html#ch10">我は同価値の時だけ（第10章）</a>へ直行。判断のブレを言語化して埋めるのが狙い。</p></div>
+    </div>
+  </div>
+</div></section>
+<div class="foot">この教材はオリジナルの図解・牌デザインで構成しています。数値（受け入れ枚数など）は基本ルール下の概算で、場況・打点・点数状況により前後します。<br>参考：5ブロック打法／孤立牌・ターツの優劣・2ヘッド理論の各種定石解説。</div>
+<script src="tiles.js"></script>
+<script src="mascots.js"></script>
+<script src="widgets.js"></script>
+</body>
+</html>

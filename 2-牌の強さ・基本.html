@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PART2 牌の強さ①基本｜最速立直</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tiles.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="dialogue.css">
+</head>
+<body>
+<div class="partnav p2">
+  <div class="inner">
+    <a class="pn-home" href="最速立直を打つために.html">← 地図</a>
+    <span class="pn-name">牌の強さ①基本</span>
+    <span class="pn-ctr">PART 2 ／ 5</span>
+  </div>
+</div>
+<button class="toc-btn">目次</button>
+<nav class="toc">
+  <a href="#ch4"><b>4</b> 孤立牌の比較</a>
+  <a href="#ch5"><b>5</b> ターツの比較</a>
+  <a href="#ch9"><b>9</b> 対子の扱い（2ヘッド）</a>
+  <a href="#ch6"><b>6</b> 複合ターツとフォロー牌</a>
+</nav>
+<div class="progress"></div>
+<section class="parthead"><div class="wrap reveal">
+  <div class="ph-kicker">PART 2 ／ 道具箱・基本</div>
+  <h1>牌の<span class="u">強さ</span>を見抜く①</h1>
+  <p class="ph-lead">「どれを残し、どれを切るか」の土台。孤立牌・ターツ・対子・複合形——まずは基本の4つ。</p>
+  <div class="ph-chips"><a href="#ch4">孤立牌</a><a href="#ch5">ターツ</a><a href="#ch9">対子</a><a href="#ch6">複合</a></div>
+</div></section>
+<section class="chapter" id="ch4" data-screen-label="第4章 孤立牌">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no">CH<b>4</b></div>
+      <div><span class="eyebrow">道具①／手順「5未満」で使う</span><h2 class="ch-title">孤立牌の比較<br><span class="u">— 残すなら中央</span></h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">5ブロックに満たない時は、いちばん弱い<b>孤立牌</b>から切る。強さの順は<b>字牌 ＜ 1・9 ＜ 2・8 ＜ 3〜7</b>だ。</div></div>
+    <div class="mjc-line reveal" data-who="student" data-expr="think"><div class="mjc-bubble">なんで中央の牌のほうが強いんすか？</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble"><b>「その牌が何通りの面子になれるか」</b>＝面子の作りやすさが違うからだ。下のグラフを見ろ。</div></div>
+
+    <div class="w-compare reveal" data-for="cmp_iso"></div>
+    <script type="application/json" data-cfg="cmp_iso">{
+      "title":"孤立牌：何通りで面子になれる？","unit":"通り",
+      "items":[
+        {"tiles":"E","label":"字牌（東）","sub":"刻子のみ","value":1},
+        {"tiles":"1m","label":"1・9牌","sub":"123＋刻子","value":2},
+        {"tiles":"2m","label":"2・8牌","sub":"123/234＋刻子","value":3},
+        {"tiles":"5m","label":"3〜7牌","sub":"両面が広い・4通り","value":4,"win":true}
+      ],
+      "foot":"だから迷ったら端（字 → 1,9 → 2,8）から切り、中央（3〜7）を残す。"
+    }</script>
+
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">でも「何通りの面子になれるか」だけじゃ、まだピンとこないだろう。大事なのは<b>そもそもブロック（2枚のカタマリ）になるまでにも差がある</b>こと。<b>孤立牌 → ブロック → 面子</b>の道筋を見比べてみろ。</div></div>
+
+    <div class="w-grow reveal" data-for="grow_iso"></div>
+    <script type="application/json" data-cfg="grow_iso">{
+      "title":"字牌（東）と 1萬、どこまで育つ道があるか",
+      "rows":[
+        {"head":"字牌（東）","tag":"面子になる道：1通り","tagType":"bad","branches":[
+          {"seq":[
+            {"t":"E","start":true,"cap":"孤立"},
+            {"t":"E E","via":"東","cap":"対子"},
+            {"t":"E E E","via":"東","cap":"面子！","done":true}
+          ]}
+        ],"note":"東がブロックになるには<b>“東をもう1枚”引くしかない</b>（1種＝残り3枚）。さらに面子化も東引きだけ。道は1本。"},
+        {"head":"1萬（端の数牌）","tag":"面子になる道：3通り","tagType":"good","branches":[
+          {"seq":[
+            {"t":"1m","start":true,"cap":"孤立"},
+            {"t":"1m 1m","via":"1萬","cap":"対子"},
+            {"t":"1m 1m 1m","via":"1萬","cap":"面子！","done":true}
+          ]},
+          {"seq":[
+            {"t":"1m","start":true,"cap":"孤立"},
+            {"t":"1m 2m","via":"2萬","cap":"ペンチャン"},
+            {"t":"1m 2m 3m","via":"3萬","cap":"面子！","done":true}
+          ]},
+          {"seq":[
+            {"t":"1m","start":true,"cap":"孤立"},
+            {"t":"1m 3m","via":"3萬","cap":"カンチャン"},
+            {"t":"1m 2m 3m","via":"2萬","cap":"面子！","done":true}
+          ]}
+        ],"note":"1萬は<b>1・2・3萬の3種</b>でブロックになれる。ブロックになるまでの“受けの広さ”からして、もう差がついている。"}
+      ],
+      "foot":"「面子の作りやすさ」は、ブロックになる段階から始まっている。だから 字牌 ＜ 1・9 牌。中央の牌ほどこの道がもっと増える。"
+    }</script>
+
+    <div class="mjc-line reveal" data-who="student" data-expr="aha"><div class="mjc-bubble">なるほど！ 東は“東を引く1本道”だけど、1蒉は3本も道があるんすね。</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">そうだ。だから迷ったら端（字 → 1,9 → 2,8）から切り、中央（3〜7）を残す。ただし同じ字牌でも、<b>役牌は残して客風（オタ風）から</b>切れ。刻子で役がつくぶん役牌が上だ（連風牌は刻子で2翻）。</div></div>
+    <details class="more reveal"><summary><span>詳しく</span></summary><div class="more-in"><span class="il" data-tiles="14m"></span> のように<b>スジで持っても得は薄い</b>（重なる受けが多い）。中央の3〜7を1枚持つほうが、くっつく幅が広くて優秀だよ。</div></details>
+    <a class="more-ex reveal" href="例題集.html">孤立牌の比較を練習</a>
+    <a class="tool-tag reveal" href="1-ゴールと手順.html#ch2">手順の背骨に戻る → 第2章</a>
+  </div>
+</section>
+<section class="chapter" id="ch5" data-screen-label="第5章 ターツ">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no">CH<b>5</b></div>
+      <div><span class="eyebrow">道具②／手順「6以上」で使う</span><h2 class="ch-title">ターツの比較<br><span class="u">ペンチャン＜カンチャン＜リャンメン</span></h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">6ブロック以上で削る時は、弱い<b>ターツ（未完成のブロック）</b>から外す。まずは<b>瞬間の受け入れ枚数</b>で比べてみろ。</div></div>
+
+    <div class="w-compare reveal" data-for="cmp_tatsu"></div>
+    <script type="application/json" data-cfg="cmp_tatsu">{
+      "title":"単独ターツの受け入れ（完成までの枚数）","unit":"枚",
+      "items":[
+        {"tiles":"12m","label":"ペンチャン","sub":"待ち 3 ＝ 4枚","value":4},
+        {"tiles":"13m","label":"カンチャン","sub":"待ち 2 ＝ 4枚","value":4},
+        {"tiles":"34m","label":"リャンメン","sub":"待ち 2・5 ＝ 8枚","value":8,"win":true}
+      ],
+      "foot":"瞬間の受けはリャンメンが倍。だから削るならペンチャン → カンチャン → リャンメンの順。"
+    }</script>
+
+    <div class="mjc-line reveal" data-who="student" data-expr="think"><div class="mjc-bubble">あれ？ ペンチャンもカンチャンも、どっちも待ち4枚じゃないんすか？ じゃあ一緒？</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble">そこだ。枚数だけで見るな。<b>“変化の余地”という二次元目</b>があるんだ。</div></div>
+    <div class="callout tip reveal">
+      <div class="k">二次元目：変化の余地</div>
+      <p>カンチャン <span class="il" data-tiles="46p"></span> は 5p で完成。さらに <b>3p か 7p を引けば両面（34p・67p）に化ける</b>＝伸びしろが2種類。<br>ペンチャン <span class="il" data-tiles="12p"></span> は 3p で完成はするけど、<b>両面に育つ道がない</b>。<br>だから同じ“待ち4枚”でも、未来がある<b>カンチャン ＞ ペンチャン</b>。この「変化で比べる」目は、これから全部の比較で効く。</p>
+    </div>
+    <details class="more reveal"><summary><span>詳しく</span></summary><div class="more-in">リャンカン <span class="il" data-tiles="135m"></span> は両面並みに強い（ただし3枚使うので両面の下位互換と覚えておく）。</div></details>
+
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">「変化の余地」を図にするとこうだ。同じ“待ち4枚”でも、<b>3巡後に化ける先の数</b>がまるで違うぞ。</div></div>
+
+    <div class="w-grow reveal" data-for="grow_tatsu"></div>
+    <script type="application/json" data-cfg="grow_tatsu">{
+      "title":"同じ待ち4枚でも、育つ先がちがう（筒子の例）",
+      "rows":[
+        {"head":"ペンチャン（1-2筒）","tag":"両面に化ける道：0","tagType":"bad","branches":[
+          {"seq":[
+            {"t":"12p","start":true,"cap":"ペンチャン"},
+            {"t":"123p","via":"3筒","cap":"面子！","done":true}
+          ]}
+        ],"note":"完成は3筒だけ。<b>両面に育つ道がない</b>ので、ずっと愚形のまま。"},
+        {"head":"カンチャン（4-6筒）","tag":"両面に化ける道：2種","tagType":"good","branches":[
+          {"seq":[
+            {"t":"46p","start":true,"cap":"カンチャン"},
+            {"t":"456p","via":"5筒","cap":"面子！","done":true}
+          ]},
+          {"seq":[
+            {"t":"46p","start":true,"cap":"カンチャン"},
+            {"t":"34p","via":"3筒","cap":"両面に変化"},
+            {"t":"345p","via":"2 or 5筒","cap":"面子！","done":true}
+          ]},
+          {"seq":[
+            {"t":"46p","start":true,"cap":"カンチャン"},
+            {"t":"67p","via":"7筒","cap":"両面に変化"},
+            {"t":"567p","via":"5 or 8筒","cap":"面子！","done":true}
+          ]}
+        ],"note":"5筒で直接完成するだけでなく、<b>3筒や7筒を引けば両面（34p・67p）に化ける</b>。化けたあとは受けが倍の8枚に。"}
+      ],
+      "foot":"瞬間の枚数は同じでも、未来がちがう。だから カンチャン ＞ ペンチャン。"
+    }</script>
+
+    <a class="tool-tag reveal" href="1-ゴールと手順.html#ch2">手順の背骨に戻る → 第2章</a>
+  </div>
+</section>
+<section class="chapter" id="ch9" data-screen-label="第9章 対子">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no">CH<b>9</b></div>
+      <div><span class="eyebrow">道具／5の強化で使う</span><h2 class="ch-title">対子の扱い<br><span class="u">2つまで・3つ目は“落とす候補”</span></h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">対子（トイツ）は<b>2つまで持つと受けが最大</b>（2ヘッド理論）。一つは雀頭、もう一つは刻子化を狙える。下の手を見てみろ。</div></div>
+
+    <div class="handcard reveal">
+      <div class="ttl"><span>対子が2つの1シャンテン（14枚）</span><span class="dora">ドラ なし</span></div>
+      <div data-tiles="234m 678m 67p 33s 99s N W"></div>
+      <div class="note">不要な北か西を切ると、<b>234m・678mの2メンツ＋67pのリャンメン＋ 33s・99s の2対子</b>で1シャンテン。受けは 5p・8p・3s・9s と広い。</div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble"><b>① 2対子は「メンツ候補」と「雀頭」を兼ねる。</b>3sか9sが3枚目になれば、それが4つ目のメンツ。その瞬間に<b>もう片方が雀頭に回る</b>。どっちが頭でもいいから受けが広いんだ。</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble"><b>② こっちがもっと大事。</b>例えば <b>4sを引けば 33s が 34s のリャンメンに化ける</b>。このとき<b>99sを雀頭として“使う”</b>ことで、その34sを思いきりリャンメンとして使える。雀頭がもう一つ確保できているからこそ、愚形だった対子を好形に変えにいける——だから対子2つは、最後まで持つほうが得だ。</div></div>
+
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">対子（33s）が育つ道を図にすると、2方向ある。下の「リャンメン化」が、99sを頭に回せるからこそ使える道だぞ。</div></div>
+    <div class="w-grow reveal" data-for="grow_toitsu"></div>
+    <script type="application/json" data-cfg="grow_toitsu">{
+      "title":"対子（3索）の2つの育ち方（雀頭は99sが確保ずみ）",
+      "rows":[
+        {"head":"そのまま刻子に","tag":"3索を引く","tagType":"acc","branches":[
+          {"seq":[
+            {"t":"33s","start":true,"cap":"対子"},
+            {"t":"333s","via":"3索","cap":"刻子＝面子！","done":true}
+          ]}
+        ],"note":"3索の3枚目で、そのまま4つ目のメンツに。"},
+        {"head":"リャンメンに化けて面子に","tag":"両隣を引く","tagType":"good","branches":[
+          {"seq":[
+            {"t":"33s","start":true,"cap":"対子"},
+            {"t":"34s","via":"4索","cap":"リャンメンに変化"},
+            {"t":"345s","via":"2 or 5索","cap":"面子！","done":true}
+          ]},
+          {"seq":[
+            {"t":"33s","start":true,"cap":"対子"},
+            {"t":"23s","via":"2索","cap":"リャンメンに変化"},
+            {"t":"123s","via":"1 or 4索","cap":"面子！","done":true}
+          ]}
+        ],"note":"2索や4索を引けば<b>リャンメンに化ける</b>。99sが雀頭にいるから、こちらを“面子”として全力で使える。受けが一気に広がる。"}
+      ],
+      "foot":"対子は「頭」にも「メンツの種」にもなれる二刀流。2つ持つと、片方を頭に固定してもう片方を好形に伸ばせる。"
+    }</script>
+    <div class="mjc-line reveal" data-who="student" data-expr="think"><div class="mjc-bubble">じゃあ、対子が3つになったら？</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">そこが問題だ。対子が<b>3つ</b>になったら、弱いう1つを落とす候補にする。下の手を見てみろ。</div></div>
+
+    <div class="handcard reveal">
+      <div class="ttl"><span>対子が3つ（序盤の2シャンテン、14枚）</span><span class="dora">ドラ なし</span></div>
+      <div data-tiles="567m 22m 55p 88s 34p 78s N"></div>
+      <div class="note">567mの1メンツ＋ <b>34p・78s の2リャンメン</b>＋ <b>22m・55p・88s の3対子</b>でブロックは6つ（多すぎ）。まず不要な北を切り、次は<b>3対子のうち弱い1つを“落とす候補”</b>に。リャンメンのほうが強いので、対子から削って5ブロックへ。</div>
+    </div>
+
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">3つ目を落とすか残すかは、<b>面前で行くか鳴くか・打点（対子場や役牌）</b>で揺れる。だから機械的に切らず、「落とす候補に入れて手を見渡す」くらいでちょうどいい。鳴き狙いなら、3対子で持つこともあるぞ。</div></div>
+    <details class="more reveal"><summary><span>詳しく</span></summary><div class="more-in">逆に、<b>数牌のシャンポンより両面変化の多いカンチャンが優秀</b>な場面もある。例：<span class="il" data-tiles="11m"></span><span class="il" data-tiles="99p"></span> のシャンポンより、<span class="il" data-tiles="46s"></span> のカンチャンを残したほうが伸びる。対子は「字牌との相方」で待ちが強くなる時にこそ真価が出る。</div></details>
+    <a class="tool-tag reveal" href="1-ゴールと手順.html#ch2">手順の背骨に戻る → 第2章</a>
+  </div>
+</section>
+<section class="chapter" id="ch6" data-screen-label="第6章 複合ターツ">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no">CH<b>6</b></div>
+      <div><span class="eyebrow">道具／5の強化で使う</span><h2 class="ch-title">複合ターツとフォロー牌<br><span class="u">— 受けが広がる形</span></h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">ターツ（2枚）に受けを増やす1枚（<b>フォロー牌</b>）がついた形が<b>複合ターツ</b>。同じ1ブロックでも受けが広いぞ。</div></div>
+
+    <div class="handcard reveal">
+      <div class="ttl"><span>例：カンチャンにフォロー牌</span></div>
+      <div data-tiles="466p"></div>
+      <div class="note">カンチャン <span class="il" data-tiles="46p"></span> は 5p の4枚受け。そこに6pが付いた <span class="il" data-tiles="466p"></span> なら、5pで順子に加えて、<b>6pで刻子（666p）も狙える</b>。受けが広がった＝複合ターツ。この6pが<b>フォロー牌</b>。</div>
+    </div>
+
+    <div class="w-compare reveal" data-for="cmp_fukugou"></div>
+    <script type="application/json" data-cfg="cmp_fukugou">{
+      "title":"通常ターツ vs 複合ターツ（受け入れ枚数）","unit":"枚",
+      "items":[
+        {"tiles":"46p","label":"通常カンチャン","sub":"5p ＝ 4枚","value":4},
+        {"tiles":"466p","label":"複合ターツ","sub":"5p・6p ＝ 6枚","value":6,"win":true}
+      ],
+      "foot":"フォロー牌（6p）の分、複合ターツのほうが受けが広い。"
+    }</script>
+
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble">代表形はこの4つ。<b>どれもターツに対子やフォロー牌がついて受けが広い</b>のが共通点だ。</div></div>
+    <div class="formlist reveal">
+      <div class="formrow"><div class="ftiles" data-tiles="677p"></div><div class="fmeta"><b>リャンメン＋対子</b><span>5p・8pで順子／7pで刻子。複合の中でも特に強い。</span></div></div>
+      <div class="formrow"><div class="ftiles" data-tiles="466p"></div><div class="fmeta"><b>カンチャン＋対子</b><span>5pで順子／6pで刻子。カンチャン単体より受けが広い。</span></div></div>
+      <div class="formrow"><div class="ftiles" data-tiles="122p"></div><div class="fmeta"><b>ペンチャン＋対子</b><span>3pで順子／2pで刻子。弱いペンチャンを対子が補強。</span></div></div>
+      <div class="formrow"><div class="ftiles" data-tiles="135p"></div><div class="fmeta"><b>リャンカン</b><span>2p・4pの2カンチャン受け＝2種8枚。枚数は両面並み（ただし愚形）。</span></div></div>
+    </div>
+
+    <div class="divider reveal"><span class="ln"></span><span class="dot"></span><span class="ln"></span></div>
+
+    <h3 class="ch-title reveal" style="font-size:clamp(20px,5vw,26px);margin-top:34px;">複合ターツ vs 両面、どっちが強い？<br><span class="u">基準は「中のベースターツ」</span></h3>
+    <div class="mjc-line reveal" data-who="student" data-expr="surprise"><div class="mjc-bubble">え、複合ターツって、リャンメンより全部強いんすか？</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">それが<b>違う</b>んだ。「複合ターツ＝両面より強い」と一律に思うのは間違い。正しい基準はこれ：<b>複合ターツの強さは、中に入っている“ベースのターツ”で決まる</b>（ベースのちょい上に入る）。下のものさしを見ろ。</div></div>
+
+    <div class="rankscale reveal">
+      <div class="rankscale-ttl">複合ターツは「ベース＋ちょい上」に入る</div>
+      <div class="rankscale-bar"><span>弱い</span><span class="grad"></span><span>強い</span></div>
+      <div class="rankscale-row">
+        <div class="rankscale-item"><span data-tiles="12m"></span><span class="rs-name">ペンチャン</span></div>
+        <div class="rankscale-item"><span data-tiles="122m"></span><span class="rs-name">ペンチャン複合</span></div>
+        <div class="rankscale-item"><span data-tiles="46m"></span><span class="rs-name">カンチャン</span></div>
+        <div class="rankscale-item"><span data-tiles="466m"></span><span class="rs-name">カンチャン複合</span></div>
+        <div class="rankscale-item"><span data-tiles="34m"></span><span class="rs-name">両面</span></div>
+        <div class="rankscale-item"><span data-tiles="334m"></span><span class="rs-name">両面複合<small>※中ぶくれ</small></span></div>
+        <div class="rankscale-item"><span data-tiles="234m"></span><span class="rs-name">完成面子</span></div>
+      </div>
+      <div class="rankscale-foot">複合は、いつも自分のベースの“1つ右”。だから<b>並びをまたいで両面を追い抜くのは「両面複合」だけ</b>。</div>
+    </div>
+
+    <div class="patrow reveal" style="margin-top:18px;">
+      <div class="patcard">
+        <span class="pc-tag">両面複合 ≧ 両面</span>
+        <div class="pc-ttl"><span class="il" data-tiles="334m"></span> は両面より強い</div>
+        <div class="pc-note">中のベースが<b>両面（34m）</b>。待ちは両面のまま＋3mの対子で「もう1メンツ／雀頭／一盃口」の変化が乗る。<b>あなたの言うとおり、334は両面より上</b>。</div>
+      </div>
+      <div class="patcard warn">
+        <span class="pc-tag">カンチャン複合 ≒ 両面（一長一短）</span>
+        <div class="pc-ttl"><span class="il" data-tiles="466m"></span> は両面に負けてない</div>
+        <div class="pc-note">中のベースは<b>カンチャン（46m）</b>。面子化の速さ・最終待ちは<b>両面（34m）が上</b>。でも466は<b>雀頭の保険＋6mの暗刻変化</b>を持つ。<b>“両面より弱い”とは言い切れない</b>——用途が違う。</div>
+      </div>
+    </div>
+
+    <div class="callout tip reveal">
+      <div class="k">迷ったときの一言基準</div>
+      <p><b>「中に両面が入ってる？」</b>——入っていれば両面以上（迷わずキープ）。入っていない（カンチャン・ペンチャンがベース）なら、<b>そのターツの“ちょい上”</b>。両面と直接比べるなら「<b>速さなら両面／雀頭が欲しいなら複合</b>」で選ぶ。</p>
+    </div>
+
+    <div class="callout tip reveal">
+      <div class="k">特に強い「4枚形」（順子＋1枚）</div>
+      <p>中ぶくれ <span class="il" data-tiles="3445m"></span>（34mと45mの2リャンメン）、ノベタン <span class="il" data-tiles="3456m"></span>（受けがとても広い）などは、複合形の中でも特上。じつは<b>表紙の <span class="il" data-tiles="4556m"></span> も中ぶくれ</b>——45m＋56mの2リャンメンに見える超優秀形だった。ターツが足りない時は、こういう4枚形を大事にキープ。</p>
+    </div>
+
+    <details class="more reveal"><summary><span>詳しく</span></summary><div class="more-in"><b>フォロー牌は“弱いブロック”に残す。</b>複合形から1枚切る時は、強いブロックのフォローから切って形を固定し、弱いブロックにフォローを残して補強する。リャンメンのフォローは切ってOK、カンチャン・ペンチャンは残す。</div></details>
+    <a class="tool-tag reveal" href="#ch5">ターツの強弱は → 第5章</a>
+  </div>
+</section>
+<div class="wrap"><div class="mjc-line reveal" data-who="master" data-expr="point" style="margin-top:34px;"><div class="mjc-bubble">基本の4つはこれでOK。次は<b>少し難しい応用</b>——区切り方・引き算、そして実戦の「6ブロックを5にする」だ。いくぞ。</div></div></div>
+<nav class="partfoot">
+  <a class="pf-prev" href="1-ゴールと手順.html"><span class="pf-k">← まえ</span><span class="pf-t">PART1 ゴールと手順</span></a>
+  <a class="pf-home" href="最速立直を打つために.html">🗺<br>地図</a>
+  <a class="pf-next" href="3-牌の強さ・応用.html"><span class="pf-k">つぎ →</span><span class="pf-t">PART3 牌の強さ②応用</span></a>
+</nav>
+
+<template id="__bundler_thumbnail" data-bg-color="#2b5fb0">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2b5fb0"/>
+    <g transform="translate(600 360)">
+      <!-- 牌3枚 -->
+      <g transform="translate(-230 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">五</text>
+      </g>
+      <g transform="translate(-55 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">六</text>
+      </g>
+      <g transform="translate(120 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#9b2c2c" text-anchor="middle">七</text>
+      </g>
+    </g>
+    <text x="600" y="610" font-family="sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle">最速立直を打つために</text>
+    <text x="600" y="680" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffe08a" text-anchor="middle">5ブロック理論の教科書</text>
+  </svg>
+</template>
+
+<script src="tiles.js"></script>
+<script src="mascots.js"></script>
+<script src="widgets.js"></script>
+</body>
+</html>

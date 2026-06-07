@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PART4 実践｜最速立直</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tiles.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="dialogue.css">
+</head>
+<body>
+<div class="partnav p4">
+  <div class="inner">
+    <a class="pn-home" href="最速立直を打つために.html">← 地図</a>
+    <span class="pn-name">実践</span>
+    <span class="pn-ctr">PART 5 ／ 5</span>
+  </div>
+</div>
+<button class="toc-btn">目次</button>
+<nav class="toc">
+  <a href="#practice"><b>＋</b> 練習メニュー</a>
+  <a href="#column"><b>★</b> おまけコラム</a>
+  <a href="例題集.html"><b>▶</b> 例題集（別ページ）</a>
+</nav>
+<div class="progress"></div>
+<section class="parthead"><div class="wrap reveal">
+  <div class="ph-kicker">PART 5 ／ 実践</div>
+  <h1><span class="u">実践</span>して身につける</h1>
+  <p class="ph-lead">読んで終わりにしない。練習メニューで手順を体に入れ、例題集で反復。最後におまけのデータコラム。</p>
+  <div class="ph-chips"><a href="例題集.html">▶ 例題集（何を切る？ドリル）</a></div>
+</div></section>
+<section class="chapter" id="practice" data-screen-label="練習メニュー">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no ch-do">DO<b>!</b></div>
+      <div><span class="eyebrow">身につける</span><h2 class="ch-title">練習メニュー<br><span class="u">— 2ステップ</span></h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble">読んで終わりにするなよ。この2ステップで、手順を体に入れるぞ。</div></div>
+
+    <div class="story reveal">
+      <div class="step">
+        <div class="num n2">1</div>
+        <div class="body">
+          <h4>CPU戦で「攻め」だけを磨く</h4>
+          <p>まずは対CPU。<b>CPUへの守備は一切考えない</b>。とにかく自分が最速でリーチを打つための手順（5ブロック → 孤立牌 → ターツ → 引き算）をひたすら回す。<b>目標は9〜10巡目リーチ</b>。降りない、迷わない、まっすぐだけ。</p>
+          <div class="stepfig">
+            <span class="sf-grp ok"><span data-tiles="234m 567m 678p 78s 99s"></span><span class="sf-l">9〜10巡目で、この形に → 即リーチ</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num n3">2</div>
+        <div class="body">
+          <h4>段位戦で実践する</h4>
+          <p>手順が回り始めたら段位戦へ。<b>第12章の最低限の守備だけ意識</b>して、あとは攻めるのみ。「リーチに自分がテンパイしてない／2鳴きに1シャンテン未満なら降りる」——それ以外は、まっすぐ最速リーチ。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter ch-col" id="column" data-screen-label="おまけコラム">
+  <div class="wrap">
+    <div class="ch-head reveal">
+      <div class="ch-no ch-col">COL<b>UMN</b></div>
+      <div><span class="eyebrow">おまけコラム ／ データで考える</span><h2 class="ch-title"><span class="u">6巡目の愚形</span>と<span class="u">12巡目の両面</span>、<br>どっちがアガれる？</h2></div>
+    </div>
+    <div class="mjc-line reveal" data-who="master" data-expr="normal"><div class="mjc-bubble">答えは——<b>ほぼ互角</b>。どちらも和了率は<b>約50〜53%</b>。<b>「巡目の速さ」が「待ちの悪さ」を買い戻して</b>くれるんだ。</div></div>
+
+    <div class="w-compare reveal" data-for="cmp_riichi"></div>
+    <script type="application/json" data-cfg="cmp_riichi">{
+      "title":"先制リーチの和了率（鳳凰卓・牌譜統計より）","unit":"%",
+      "items":[
+        {"tiles":"13s","label":"6巡目以内の愚形","sub":"カンチャン即リーチ","value":53,"win":true},
+        {"tiles":"78s","label":"9〜12巡目の良形","sub":"リャンメンリーチ","value":50}
+      ],
+      "foot":"※ 5巡目カンチャン先制リーチの和了率は実測で約53%。良形は中盤がピーク（約58〜60%）で、巡目が深まるほど下がる。"
+    }</script>
+
+    <div class="mjc-line reveal" data-who="student" data-expr="surprise"><div class="mjc-bubble">えーっ！ 待ちが良い両面のほうがアガれそうなのに！</div></div>
+    <div class="mjc-line reveal" data-who="master" data-expr="point"><div class="mjc-bubble">データはそう言わない。<b>愚形でも早ければ、遅い良形に和了率で引けを取らない</b>。理由は3つだ。</div></div>
+
+    <div class="callout tip reveal">
+      <div class="k">速い愚形が強い理由</div>
+      <p><b>①ツモ回数が多い</b>——早い分、自分で引くチャンスが単純に多い。<br><b>②相手を止められる</b>——早いリーチほど、相手はまだ手が整っておらず降りやすい＝局を独占できる。<br><b>③出アガリも稼げる</b>——序盤は安全牌が少なく、相手が危険牌を切りやすい。</p>
+    </div>
+
+    <details class="more reveal"><summary><span>詳しく（データの出どころ）</span></summary><div class="more-in">
+      ・<b>5巡目カンチャン先制リーチの和了率＝約53%</b>（『「統計学」のマージャン戦術』みーにん／天鳳鳳凰卓 約3100万局）。カンチャンリーチ全体でも和了率は約43%ある。<br>
+      ・<b>リーチは8巡目がピーク、和了は10巡目がピーク</b>（koba::blog 天鳳統計）。良形先制リーチは中盤で約58〜60%だが、<b>巡目が1つ深まるごとに和了率は落ちる</b>。<br>
+      ・だから「遅い良形」は中盤ピークから下がり、「早い愚形」と肩を並べる。<b>速さは、それだけで価値</b>。
+    </div></details>
+
+    <div class="callout dark reveal">
+      <div class="k">この教材につながる結論</div>
+      <div class="big">「待ちを良くするために<em>2シャンテンに戻す</em>」のは、巡目を捨てる行為。<br>速い愚形が遅い良形に並ぶなら——<em>迷わず最速</em>でいい。</div>
+    </div>
+    <a class="tool-tag reveal" href="1-ゴールと手順.html#ch3">シャンテンを戻さない → 第3章</a>
+  </div>
+</section><nav class="partfoot">
+  <a class="pf-prev" href="4-リーチして勝ち切る.html"><span class="pf-k">← まえ</span><span class="pf-t">PART4 リーチして勝ち切る</span></a>
+  <a class="pf-home" href="最速立直を打つために.html">🗺<br>地図</a>
+  <a class="pf-next" href="例題集.html"><span class="pf-k">つぎ →</span><span class="pf-t">例題集（何を切る？）</span></a>
+</nav>
+<template id="__bundler_thumbnail" data-bg-color="#2b5fb0">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2b5fb0"/>
+    <g transform="translate(600 360)">
+      <!-- 牌3枚 -->
+      <g transform="translate(-230 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">五</text>
+      </g>
+      <g transform="translate(-55 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#2a2a2a" text-anchor="middle">六</text>
+      </g>
+      <g transform="translate(120 -110)">
+        <rect x="0" y="0" width="150" height="220" rx="20" fill="#fdfaf2"/>
+        <rect x="0" y="208" width="150" height="22" rx="11" fill="#c9bfa3"/>
+        <text x="75" y="150" font-family="serif" font-size="120" font-weight="700" fill="#9b2c2c" text-anchor="middle">七</text>
+      </g>
+    </g>
+    <text x="600" y="610" font-family="sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle">最速立直を打つために</text>
+    <text x="600" y="680" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffe08a" text-anchor="middle">5ブロック理論の教科書</text>
+  </svg>
+</template>
+
+<script src="tiles.js"></script>
+<script src="mascots.js"></script>
+<script src="widgets.js"></script>
+</body>
+</html>
